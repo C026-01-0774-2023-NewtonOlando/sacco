@@ -1,28 +1,26 @@
-// src/pages/Register.jsx
 import React, { useState } from "react";
 
 function Register() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState("");
 
   const handleRegister = async (e) => {
-    e.preventDefault(); // IMPORTANT: prevents page disappearing
+    e.preventDefault();
 
     const res = await fetch("http://127.0.0.1:8001/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ name, email, password })
     });
 
     const data = await res.json();
 
     if (res.ok) {
-      setMsg("Registration successful! You can now log in.");
-      setEmail("");
-      setPassword("");
+      setMsg("Registration successful!");
     } else {
-      setMsg(data.detail || "Registration failed.");
+      setMsg(data.detail || "Registration failed");
     }
   };
 
@@ -31,6 +29,15 @@ function Register() {
       <h2>Register</h2>
 
       <form onSubmit={handleRegister} style={styles.form}>
+        
+        <input
+          type="text"
+          placeholder="Full Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          style={styles.input}
+        />
+
         <input
           type="email"
           placeholder="Email"
@@ -50,7 +57,7 @@ function Register() {
         <button type="submit" style={styles.button}>Register</button>
       </form>
 
-      <p style={{ fontWeight: "bold" }}>{msg}</p>
+      <p>{msg}</p>
     </div>
   );
 }
@@ -69,12 +76,12 @@ const styles = {
   },
   button: {
     padding: "10px",
-    background: "#007bff",
+    background: "#28a745",
     color: "white",
     border: "none",
     fontSize: "17px",
     cursor: "pointer",
-  },
+  }
 };
 
 export default Register;
